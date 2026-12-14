@@ -2,6 +2,8 @@
 
 **A NUST GPA estimator for relative grading, filled in straight from Qalam.**
 
+**live at → [qurve.cwypt.dev](qurve.cwypt.dev)**
+
 Qurve compares your marks to the class average, turns that gap into an estimated letter grade per course, and shows your GPA now and after finals. One tap on a bookmarklet pulls your courses, marks, class averages and weightages out of Qalam, so you don't type anything.
 
 > Qurve gives an estimate based on adjustable, guessed cutoffs. It is **not** an official NUST GPA and is not affiliated with NUST.

@@ -57,7 +57,7 @@ cd qurve
 
 still early in the journey, but there's a whole lot to explore. stay a while :)
    <p align="center">
-     <img src="https://cwypt.dev/favicon.png" width="72" alt="cwypt">
+     <img src="favicon.png" width="72" alt="cwypt">
      <br>
      <sub>made by hadi · cwypt</sub>
    </p>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUST GPA calculator (relative grading)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1ee;--card:#fbfcfb;--ink:#14201c;--mute:#5d6b65;--line:#d3dbd6;--acc:#0f6b5c;--pos:#157347;--neg:#b4372e;--chip:#e2ebe6;--in:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1513;--card:#161f1c;--ink:#e6efe9;--mute:#93a39b;--line:#2b3833;--acc:#4fc4ae;--pos:#5fd08d;--neg:#ff8a7e;--chip:#22302b;--in:#0e1513;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1513;--card:#161f1c;--ink:#e6efe9;--mute:#93a39b;--line:#2b3833;--acc:#4fc4ae;--pos:#5fd08d;--neg:#ff8a7e;--chip:#22302b;--in:#0e1513;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:16px 14px 56px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.nums{display:flex;gap:24px}
+.nums b{display:block;font-size:36px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.nums small{color:var(--mute);font-size:12px}
+.fin{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.fin label{display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0}
+details{margin:8px 0 0;font-size:13px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.set{display:grid;grid-template-columns:1fr 80px;gap:6px 12px;align-items:center;margin-top:8px}
+.note{color:var(--mute);font-size:12.5px;margin:6px 0 0}
+.course{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-top:16px}
+.course h2{font-size:28px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+.meta{margin:2px 0 0;color:var(--mute);font-size:13px}
+.sum{margin:10px 0 4px;padding:8px 10px;background:var(--chip);border-radius:10px;font-size:13.5px}
+h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:15px;margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--line);font-weight:600}
+h3 small{color:var(--mute);font-weight:400;font-size:12.5px}
+h3 span{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--mute)}
+.cols,.r{display:grid;grid-template-columns:84px 1fr 1fr 1fr;gap:6px;align-items:center}
+.cols{margin-top:12px;font-size:11.5px;color:var(--mute)}
+.r{margin-top:5px}
+.r label{font-size:14px;font-weight:500}
+input{font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:7px 6px;min-width:0;width:100%;text-align:center}
+input[type=checkbox]{width:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:7px 12px;margin-top:22px}
+.p{color:var(--pos);font-weight:600}.n{color:var(--neg);font-weight:600}
+:root:not([data-theme="x"]),:root[data-theme="dark"]{--bg:#0b0a24;--card:rgba(34,27,82,.55);--ink:#eeecff;--mute:#a9a6d6;--line:rgba(255,255,255,.14);--acc:#9a8bff;--pos:#6ee7b7;--neg:#ff8fa3;--chip:rgba(255,255,255,.09);--in:rgba(9,7,34,.6);color-scheme:dark}
+body{background:radial-gradient(900px 600px at 85% -5%,#3d2b94 0%,transparent 62%),radial-gradient(800px 600px at 0% 100%,#143c80 0%,transparent 60%),#0b0a24;background-attachment:fixed}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+button.ed{margin-top:3px;padding:5px 14px;font-size:13px}
+.edp{margin-top:10px;padding:10px;background:var(--chip);border-radius:12px;display:grid;gap:6px}
+.edp input{text-align:left}
+.er{display:grid;grid-template-columns:100px 1fr;gap:6px;align-items:center;font-size:13px}
+.er.k{grid-template-columns:1fr 70px 14px 30px;margin-top:8px;font-weight:600}
+.er.k .w{text-align:center}
+.er.i{grid-template-columns:1fr 30px;padding-left:14px}
+button.x{margin-top:0;padding:5px 0}
+button.dl{margin-top:10px;color:var(--neg)}
+.hero,.course{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.course h2{font-weight:800}
+.ar{display:flex;gap:8px}
+button.add{margin-top:8px;padding:5px 10px;font-size:13px;color:var(--acc);background:none;border-style:dashed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-live="polite">
+  <div class="nums">
+    <div><b id="now">–</b><small>GPA now</small></div>
+    <div><b id="aft">–</b><small>GPA after finals (slider)</small></div>
+  </div>
+  <div class="fin">
+    <label for="F"><span>Finals vs class average</span><span id="fv">0 pts</span></label>
+    <input id="F" data-f="F" type="range" min="-15" max="15" step="1" value="0">
+  </div>
+  <details><summary>Grading scale</summary>
+    <p class="note">A 4.0, B+ 3.5, B 3.0, C+ 2.5, C 2.0, D+ 1.5, D 1.0, F 0. Each course gets one letter, based on how far you are above or below the class average. These cutoffs are guesses, so change them to match your university.</p>
+    <div class="set" id="cuts"></div>
+  </details>
+</section>
+<div id="courses"></div>
+<button data-a="addc">Add a course</button>
+<p class="note">Tap Edit on a course to set its name, credit hours and weights, then type your marks and the class average from Qalam. Rows left empty count as not graded yet, and the slider covers them. Everything saves in this browser.</p>
+<details id="imp"><summary>Import from Qalam</summary>
+  <p class="note">1) On Qalam (logged in), tap the bookmarklet once. It reads every enrolled course. 2) Paste here and press Import. Courses with a lab become one course, lecture 70% and lab 30%.</p>
+  <textarea id="impbox" rows="4" placeholder="Paste copied Qalam data" style="width:100%;font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+  <button data-a="imp">Import</button><p class="note" id="impmsg"></p>
+</details>
+<button data-a="reset">Reset to starting data</button>
+</main>
+<script>
+const KEY="nust-gpa-v1";
+const L=(n,s,m,a)=>({n,s:s??"",m:m??"",a:a??""});
+const mk=(n,ch,lab,cats)=>({n,ch,lab,cats:cats.map(([n,w,it])=>({n,w,it}))});
+const fresh=()=>({F:0,base:3,per:.1,round:false,courses:[
+mk("My first course",3,"Code · 3+0",[["Assignments",10,[L("Assignment 1","",10,"")]],["Quizzes",10,[L("Quiz 1","",10,""),L("Quiz 2","",10,"")]],["Midterm",30,[L("Mid Term")]],["Final exam",50,[L("Final exam")]]])
+]});
+let S=fresh();
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.courses&&x.courses.length)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=v=>v===""||v==null||isNaN(+v)?null:+v;
+const f1=x=>x.toFixed(1),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1),cl=x=>x>=0?"p":"n";
+function cat(k){let s=0,m=0,a=0,n=0;k.it.forEach(i=>{const x=num(i.s),M=num(i.m),A=num(i.a);if(x!=null&&M>0&&A!=null){s+=x;m+=M;a+=A;n++}});return n?{y:s/m*100,k:a/m*100}:null}
+function crs(c){let T=0,W=0,Y=0,K=0;c.cats.forEach(k=>{const w=+k.w;T+=w;k.r=cat(k);if(k.r){W+=w;Y+=w*k.r.y;K+=w*k.r.k}});return{T,W,y:W?Y/W:null,k:W?K/W:null}}
+const LT=["A","B+","B","C+","C","D+","D","F"],PT=[4,3.5,3,2.5,2,1.5,1,0],DC=[8,2,-4,-9,-14,-19,-24];
+if(!Array.isArray(S.cut)||S.cut.length!==7)S.cut=DC.slice();
+const li=g=>{const i=S.cut.findIndex(x=>g>=(+x));return i<0?7:i};
+const pts=g=>PT[li(g)];
+function draw(){
+ document.getElementById("courses").innerHTML=S.courses.map((c,ci)=>`<section class="course"><div class="hd"><h2>${c.n}</h2><button class="ed" data-a="edit" data-c="${ci}" aria-expanded="${OPEN.has(String(ci))}">${OPEN.has(String(ci))?"Done":"Edit"}</button></div><p class="meta">${c.lab} · ${c.ch} credit hour${c.ch>1?"s":""}</p>${OPEN.has(String(ci))?panel(c,ci):""}<div class="sum" id="cr${ci}"></div><div class="cols"><span></span><span>Your marks</span><span>Out of</span><span>Class avg</span></div>
+ ${c.cats.map((k,ki)=>`<h3>${k.n}<small>${k.w}% of course</small><span id="kr${ci}_${ki}"></span></h3>${k.it.map((i,ii)=>`<div class="r"><label>${i.n}</label>${[["s","Your marks"],["m","Out of"],["a","Class average"]].map(([f,t])=>`<input type="number" inputmode="decimal" step="any" placeholder="–" value="${i[f]}" data-c="${ci}" data-k="${ki}" data-i="${ii}" data-f="${f}" aria-label="${i.n} ${t}">`).join("")}</div>`).join("")}<div class="ar"><button class="add" data-a="add" data-c="${ci}" data-k="${ki}">Add ${k.n.replace(/zes$/,"").replace(/s$/,"").toLowerCase()}</button>${k.it.length&&k.it[k.it.length-1].x?`<button class="add" data-a="del" data-c="${ci}" data-k="${ki}">Remove last</button>`:""}</div>`).join("")}</section>`).join("");
+ document.getElementById("cuts").innerHTML=LT.slice(0,7).map((l,i)=>`<label for="c${i}">${l} if at or above</label><input id="c${i}" type="number" step="0.5" inputmode="decimal" value="${S.cut[i]}" data-cut="${i}">`).join("");document.getElementById("F").value=S.F;
+ compute();
+}
+function compute(){
+ const F=+S.F||0;let tc=0,a=0,b=0;
+ document.getElementById("fv").textContent=(F>=0?"+":"−")+Math.abs(F)+" pts";
+ S.courses.forEach((c,ci)=>{const r=crs(c);
+  c.cats.forEach((k,ki)=>{const e=document.getElementById(`kr${ci}_${ki}`);if(e)e.innerHTML=k.r?`${f1(k.r.y)}% vs ${f1(k.r.k)}% <b class="${cl(k.r.y-k.r.k)}">${sg(k.r.y-k.r.k)}</b>`:""});
+  let t="Fill in a row below to see this course’s estimate.";
+  if(r.W>0){const g=r.y-r.k,pg=(g*r.W+F*(r.T-r.W))/r.T;tc+=c.ch;a+=pts(g)*c.ch;b+=pts(pg)*c.ch;
+   t=`You ${f1(r.y)}% vs class ${f1(r.k)}%, gap <span class="${cl(g)}">${sg(g)}</span>. Grade ${LT[li(g)]} now, ${LT[li(pg)]} after finals. ${Math.round(r.W/r.T*100)}% of the course graded.`}
+  const wt=document.getElementById("wt"+ci);if(wt)wt.innerHTML=r.T===100?"Weights add up to 100%.":`<span class="n">Weights add up to ${r.T}%, not 100%.</span>`;
+  document.getElementById("cr"+ci).innerHTML=t});
+ document.getElementById("now").textContent=tc?(a/tc).toFixed(2):"–";
+ document.getElementById("aft").textContent=tc?(b/tc).toFixed(2):"–";
+}
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(!d.f)return;
+ const o=d.i!==undefined?S.courses[d.c].cats[d.k].it[d.i]:S;
+ o[d.f]=t.type==="checkbox"?t.checked:t.type==="range"?+t.value:t.value;compute();save()});
+document.addEventListener("click",e=>{const d=e.target.dataset;if(!d.a||["edit","addk","delk","deli","addc","delc","imp"].includes(d.a))return;
+ if(d.a==="reset"){S=fresh();OPEN.clear();CONF.clear()}
+ else{const k=S.courses[d.c].cats[d.k];
+  if(d.a==="add"){const b=k.n.replace(/zes$/,"").replace(/s$/,""),r=L(b+" "+(k.it.length+1),"",k.it.length?k.it[k.it.length-1].m:"","");r.x=1;k.it.push(r)}
+  else if(k.it.length&&k.it[k.it.length-1].x)k.it.pop()}
+ save();draw()});
+const OPEN=new Set(),CONF=new Set();
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const panel=(c,ci)=>`<div class="edp"><div class="er"><span>Name</span><input data-e="n" data-c="${ci}" value="${esc(c.n)}"></div><div class="er"><span>Code</span><input data-e="lab" data-c="${ci}" value="${esc(c.lab)}"></div><div class="er"><span>Credit hours</span><input type="number" step="0.5" inputmode="decimal" data-e="ch" data-c="${ci}" value="${c.ch}"></div>${c.cats.map((k,ki)=>`<div class="er k"><input data-e="kn" data-c="${ci}" data-k="${ki}" value="${esc(k.n)}" aria-label="Category name"><input class="w" type="number" step="any" inputmode="decimal" data-e="kw" data-c="${ci}" data-k="${ki}" value="${k.w}" aria-label="Weight percent"><span>%</span><button class="x" data-a="delk" data-c="${ci}" data-k="${ki}" aria-label="Remove category">✕</button></div>${k.it.map((i,ii)=>`<div class="er i"><input data-e="in" data-c="${ci}" data-k="${ki}" data-i="${ii}" value="${esc(i.n)}" aria-label="Row name"><button class="x" data-a="deli" data-c="${ci}" data-k="${ki}" data-i="${ii}" aria-label="Remove row">✕</button></div>`).join("")}`).join("")}<button class="add" data-a="addk" data-c="${ci}">Add category</button><p class="note" id="wt${ci}"></p>${S.courses.length>1?`<button class="dl" data-a="delc" data-c="${ci}">${CONF.has(String(ci))?"Tap again to delete this course":"Delete course"}</button>`:""}</div>`;
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const d=b.dataset,c=S.courses[d.c];
+ if(d.a!=="delc")CONF.clear();
+ if(d.a==="addc"){S.courses.push(mk("New course",3,"Code · 3+0",[["Assignments",10,[L("Assignment 1","",10,"")]],["Quizzes",10,[L("Quiz 1","",10,"")]],["Midterm",30,[L("Mid Term")]],["Final exam",50,[L("Final exam")]]]));OPEN.add(String(S.courses.length-1))}
+ else if(d.a==="delc"){if(S.courses.length>1){if(CONF.has(d.c)){S.courses.splice(d.c,1);OPEN.clear();CONF.clear()}else CONF.add(d.c)}}
+ else if(d.a==="edit"){OPEN.has(d.c)?OPEN.delete(d.c):OPEN.add(d.c)}
+ else if(d.a==="imp"){let msg;try{const j=JSON.parse(document.getElementById("impbox").value);if(!j.courses||!j.courses.length)throw 0;
+  S.courses=S.courses.filter(x=>x.n!=="My first course"&&!j.courses.some(n=>x.lab.startsWith(n.lab+" ·")));
+  j.courses.forEach(n=>{const o=S.courses.findIndex(x=>x.lab===n.lab);if(o>=0){n.ch=S.courses[o].ch;S.courses[o]=n}else S.courses.push(n)});
+  document.getElementById("impbox").value="";msg="Imported "+j.courses.length+" course part(s).";OPEN.clear()}catch(x){msg="That doesn't look like Qalam data."}
+  save();draw();document.getElementById("impmsg").textContent=msg;return}
+ else if(d.a==="addk")c.cats.push({n:"New category",w:0,it:[L("Item 1","",10,"")]});
+ else if(d.a==="delk")c.cats.splice(d.k,1);
+ else if(d.a==="deli")c.cats[d.k].it.splice(d.i,1);
+ else return;
+ save();draw()});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(!d.e)return;const c=S.courses[d.c];
+ if(d.e==="n"||d.e==="lab")c[d.e]=t.value;
+ else if(d.e==="ch")c.ch=+t.value||1;
+ else if(d.e==="kn")c.cats[d.k].n=t.value;
+ else if(d.e==="kw")c.cats[d.k].w=+t.value||0;
+ else if(d.e==="in")c.cats[d.k].it[d.i].n=t.value;
+ save();draw()});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.cut===undefined)return;S.cut[d.cut]=e.target.value===""?0:+e.target.value;compute();save()});
+draw();
+</script>
+</body>
+</html>

@@ -57,7 +57,7 @@ cd qurve
 - x: [@hadicxr](https://x.com/hadicxr)
 - discord: `cwyptski`
 
-still early in the journey, but there's a whole lot to explore. stay a while :)
+passively baiting...
    <p align="center">
      <img src="favicon.png" width="72" alt="cwypt">
      <br>
